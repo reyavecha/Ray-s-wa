@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wa Clone by Rayner 8C</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="utama">
+        <div class="bungkus">
+            <div class="utama-kiri">
+                <div class="kiri-atas">
+                    <div class="bungkus-atas">
+                        <div class="atas-img">
+                            <img src="img/R.png" alt="">
+                            <p>Rayner 8C</p>
+                        </div>
+                        <div class="atas-icon">
+                            <img src="img/community.png" alt="">
+                            <img src="img/focus.png" alt="">
+                            <img src="img/home.png" alt="">
+                            <img src="img/two-books.png" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="cari">
+                    <div class="bungkus-cari">
+                        <div class="cari-bungkus">
+                            <div class="cari-kiri"><img src="img/magnifying-glass.png" alt=""></div>
+                            <div class="cari-input"><input type="text" placeholder="Cari" id="searchContact"></div>
+                        </div>
+                        <div class="cari-img"><img src="img/add.png" alt=""></div>
+                    </div>
+                </div>
+                <div class="bungkus-chat" id="contactList">
+                    <div class="kotak-chat">
+                        <div class="chat-utama">
+                            <div class="chat-img"><img src="img/NoPFCode.jpg" alt=""></div>
+                            <div class="chat-tengah">
+                                <div class="chat-text"><h3>Rayyan</h3><p>✔ P Coding</p></div>
+                            </div>
+                            <div class="chat-waktu"><p>22:30</p></div>
+                        </div>
+                    </div>
+                    <div class="kotak-chat1">
+                        <div class="chat-utama">
+                            <div class="chat-img"><img src="img/NoPFCode.jpg" alt=""></div>
+                            <div class="chat-tengah">
+                                <div class="chat-text"><h3>Sergio</h3><p>✔✔ Main yokk</p></div>
+                            </div>
+                            <div class="chat-waktu"><p>18:13</p></div>
+                        </div>
+                    </div>
+                    <div class="kotak-chat">
+                        <div class="chat-utama">
+                            <div class="chat-img"><img src="img/Screenshot 2026-05-04 181759.png" alt=""></div>
+                            <div class="chat-tengah">
+                                <div class="chat-text"><h3>8C 25/26</h3><p>✔✔ Besok PH?</p></div>
+                            </div>
+                            <div class="chat-waktu"><p>15:20</p></div>
+                        </div>
+                    </div>
+                    <div class="kotak-chat1">
+                        <div class="chat-utama">
+                            <div class="chat-img"><img src="img/Logo IGS Pin.png" alt=""></div>
+                            <div class="chat-tengah">
+                                <div class="chat-text"><h3>Osis 25/26</h3><p>✔✔ Ok siap</p></div>
+                            </div>
+                            <div class="chat-waktu"><p>Kemarin</p></div>
+                        </div>
+                    </div>
+                    <div class="kotak-chat">
+                        <div class="chat-utama">
+                            <div class="chat-img"><img src="img/Cyrene coding.jpg" alt=""></div>
+                            <div class="chat-tengah">
+                                <div class="chat-text"><h3>Cyrene</h3><p>✔✔ See you tommorow!</p></div>
+                            </div>
+                            <div class="chat-waktu"><p>November 4 2025</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vl"></div>
+
+            <div class="utama-kanan">
+                <div class="bungkus-kanan">
+                    <div class="kanan-utama">
+                        <div class="kanan-img">
+                            <div class="back-arrow" id="backBtn">←</div>
+                            <div class="img-img"><img src="img/QuestionmarkCode.jpg" id="chatHeaderImg"></div>
+                            <div class="online">
+                                <h3 id="chatHeaderName">Pilih Kontak</h3>
+                                <p>online</p>
+                            </div>
+                        </div>
+                        <div class="kanan-cari">
+                            <img src="img/magnifying-glass.png" alt="">
+                            <img src="img/focus.png" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="utama-cakap" id="chatContainer">
+                    <div class="isi-chat-utama">
+                        <h2>Whatsapp clone by Rayner</h2>
+                    </div>
+                </div>
+                <div class="bungkus-pesan">
+                    <div class="pesan-utama">
+                        <div class="pesan-kiri" id="fileTrigger"><img src="img/add.png" alt=""></div>
+                        <div class="pesan-tengah">
+                            <div class="emot" id="emojiTrigger">😀</div>
+                            <div class="input-bawah"><input type="text" placeholder="Tulis pesan" id="msgInput"></div>
+                        </div>
+                        <div class="pesan-kanan" id="sendBtn"><img src="img/send.png" alt=""></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dari sini Sampe kebawah Make AI -->
+
+    <input type="file" id="hiddenFile" style="display:none">
+
+
+    <script>
+        const bungkus = document.querySelector('.bungkus');
+        const contactList = document.getElementById('contactList');
+        const chatContainer = document.getElementById('chatContainer');
+        const msgInput = document.getElementById('msgInput');
+        const searchInput = document.getElementById('searchContact');
+
+        let currentContact = "";
+        let messageHistory = {};
+
+
+        const botResponses = {
+
+              "Sergio": ["Main apa kita?", "Bentar ya lagi makan", "Gas login"],
+              "8C 25/26": ["Kayaknya ada PH", "Gak tau ya", "Tanya guru aja", "Mending Siap-siap aja"],
+              "Osis 25/26": ["Rapat jam berapa?", "Noted"],
+              "Cyrene": ["See you tommorow!","I'll wait","Dont forget about me!","Enjoy your trailblazing journey!"]
+        };
+
+        function autoReply(contactName) {
+         setTimeout(() => {
+             if (currentContact !== contactName) return;
+
+             const responses = botResponses[contactName] || ["Sip", "Ok", "👍"];
+             const randomMsg = responses[Math.floor(Math.random() * responses.length)];
+
+             if (!messageHistory[contactName]) messageHistory[contactName] = [];
+            messageHistory[contactName].push({ type: 'text', content: randomMsg, sender: 'bot' });
+        
+        renderMessages();
+    }, 1500); 
+}
+
+
+contactList.addEventListener('click', (e) => {
+    const contact = e.target.closest('.kotak-chat, .kotak-chat1');
+    if (!contact) return;
+
+    currentContact = contact.querySelector('h3').innerText;
+    const imgSrc = contact.querySelector('img').src;
+
+    document.getElementById('chatHeaderName').innerText = currentContact;
+    document.getElementById('chatHeaderImg').src = imgSrc;
+
+    renderMessages();
+    bungkus.classList.add('show-chat');
+});
+
+document.getElementById('backBtn').addEventListener('click', () => {
+    bungkus.classList.remove('show-chat');
+});
+
+function handleSend() {
+    const val = msgInput.value.trim();
+    if (!val || !currentContact) return;
+
+    if (!messageHistory[currentContact]) messageHistory[currentContact] = [];
+    messageHistory[currentContact].push({ type: 'text', content: val, sender: 'me' });
+
+    msgInput.value = "";
+    renderMessages();
+    
+    autoReply(currentContact);
+}
+
+document.getElementById('sendBtn').addEventListener('click', handleSend);
+msgInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSend(); });
+
+function renderMessages() {
+    chatContainer.innerHTML = "";
+    const msgs = messageHistory[currentContact] || [];
+
+    if (msgs.length === 0) {
+        chatContainer.innerHTML = `<div class="isi-chat-utama"><h2>No messages with ${currentContact}</h2></div>`;
+        return;
+    }
+
+    msgs.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'bubble';
+        
+        if(m.sender === 'bot') {
+            div.style.alignSelf = 'flex-start';
+            div.style.backgroundColor = '#fff';
+        }
+
+        if (m.type === 'text') div.innerText = m.content;
+        if (m.type === 'file') div.innerHTML = `📄 ${m.name}`;
+        if (m.type === 'img') div.innerHTML = `<img src="${m.content}">`;
+        chatContainer.appendChild(div);
+    });
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+
+searchInput.addEventListener('input', () => {
+    const term = searchInput.value.toLowerCase();
+    const items = contactList.querySelectorAll('.kotak-chat, .kotak-chat1');
+    items.forEach(item => {
+        const name = item.querySelector('h3').innerText.toLowerCase();
+        item.style.display = name.includes(term) ? "flex" : "none";
+    });
+});
+
+const fileInput = document.getElementById('hiddenFile');
+document.getElementById('fileTrigger').addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    if (!file || !currentContact) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const isImg = file.type.startsWith('image/');
+        if (!messageHistory[currentContact]) messageHistory[currentContact] = [];
+        messageHistory[currentContact].push({
+            type: isImg ? 'img' : 'file',
+            content: e.target.result,
+            name: file.name,
+            sender: 'me'
+        });
+        renderMessages();
+    };
+    reader.readAsDataURL(file);
+});
+
+
+document.getElementById('emojiTrigger').addEventListener('click', () => {
+    const emojiList = ['😂'];
+
+    const choice = prompt("Pilih Emoji atau ketik sendiri:", emojiList.join(" "));
+    if (choice) {
+        msgInput.value += choice;
+        msgInput.focus();
+    }
+});
+
+let tStart = 0;
+document.addEventListener('touchstart', e => tStart = e.touches[0].clientX);
+document.addEventListener('touchend', e => {
+    if (e.changedTouches[0].clientX - tStart > 100) bungkus.classList.remove('show-chat');
+});
+    </script>
+</body>
+</html>

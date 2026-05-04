@@ -1,0 +1,360 @@
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.utama {
+    width: 100%;
+    height: 100vh;
+    background-color: #233867;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.bungkus {
+    width: 95%;
+    height: 90vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    position: relative;
+}
+
+.utama-kiri {
+    width: 31%;
+    height: 100%;
+    background-color: #980000;
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+}
+
+.utama-kanan {
+    width: 69%;
+    height: 100%;
+    background-color: #e5ddd5;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease-in-out;
+}
+
+.vl {
+    width: 0.2%;
+    height: 100%;
+    background-color: #a2a2a2;
+}
+
+.kiri-atas, 
+.bungkus-kanan {
+    width: 100%;
+    height: 60px;
+    background-color: #5e0202;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.bungkus-atas, 
+.kanan-utama {
+    width: 95%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.atas-img, 
+.kanan-img {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.atas-img img, 
+.img-img img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.atas-icon, 
+.kanan-cari {
+    display: flex;
+    justify-content: space-between;
+    filter: brightness(0) invert(1);
+}
+
+.atas-icon { 
+    width: 40%; 
+}
+
+.kanan-cari { 
+    width: 60px; 
+    justify-content: space-around; 
+}
+
+.atas-icon img, 
+.kanan-cari img {
+    width: 18px;
+    cursor: pointer;
+}
+
+.cari {
+    width: 100%;
+    padding: 10px 0;
+    background: #870902;
+    display: flex;
+    justify-content: center;
+}
+
+.bungkus-cari {
+    width: 95%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cari-bungkus {
+    width: 88%;
+    height: 35px;
+    background-color: #e8cece;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.cari-kiri img, 
+.cari-img img {
+    filter: brightness(0) invert(1);
+    cursor: pointer;
+}
+
+.cari-kiri img { 
+    width: 15px; 
+    margin-right: 10px; 
+}
+
+.cari-img img  {
+     width: 20px; 
+}
+
+.cari-input { flex: 1; }
+.cari-input input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    color: white;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.bungkus-chat {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.kotak-chat, 
+.kotak-chat1 {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.kotak-chat { 
+    background-color: #be0909; 
+}
+
+.chat-utama {
+    width: 95%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.chat-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.chat-tengah {
+    flex: 1;
+    margin-left: 15px;
+}
+
+.chat-text h3 { font-size: 0.95rem; color: white; }
+.chat-text p {
+    font-size: 0.8rem;
+    color: #ddd;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+}
+
+.chat-waktu p { font-size: 0.7rem; color: #bbb; }
+
+.utama-cakap {
+    flex: 1;
+    background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+    background-size: contain;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.isi-chat-utama {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #555;
+}
+
+.isi-chat-utama h2 {
+    font-size: 1.1rem;
+    opacity: 0.7;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.bubble {
+    max-width: 70%;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    align-self: flex-end;
+    background: #dcf8c6;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+
+.bubble img {
+    max-width: 200px;
+    display: block;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+
+.bungkus-pesan {
+    width: 100%;
+    height: 60px;
+    background-color: #a81010;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pesan-utama {
+    width: 98%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pesan-kiri, 
+.pesan-kanan {
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.pesan-kiri img, 
+.pesan-kanan img {
+    width: 22px;
+    filter: brightness(0) invert(1);
+}
+
+.pesan-tengah {
+    flex: 1;
+    background-color: #d0e0ec;
+    border-radius: 20px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    margin: 0 10px;
+}
+
+.emot {
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+.input-bawah { 
+    flex: 1; 
+}
+.input-bawah input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.back-arrow {
+    display: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-right: 10px;
+    padding: 5px;
+}
+
+@media screen and (max-width: 850px) {
+    .bungkus {
+        width: 100%;
+        height: 100vh;
+    }
+
+    .utama-kiri {
+        width: 100%;
+    }
+
+    .utama-kanan {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transform: translateX(100%);
+        z-index: 5;
+        background-color: #e5ddd5;
+    }
+
+    .bungkus.show-chat .utama-kanan {
+        transform: translateX(0);
+    }
+
+    .back-arrow {
+        display: block;
+    }
+
+    .vl {
+        display: none;
+    }
+}
